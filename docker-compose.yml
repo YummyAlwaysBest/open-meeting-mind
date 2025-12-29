@@ -1,0 +1,14 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+    volumes:
+      - ./prisma:/app/prisma
+      - recordings:/app/recordings
+    restart: unless-stopped
+
+volumes:
+  recordings:
