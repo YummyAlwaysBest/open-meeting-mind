@@ -48,8 +48,8 @@ export async function transcribeAudio(meetingId: string) {
     const ffmpegDir = join(projectRoot, 'node_modules', '@ffmpeg-installer', 'darwin-arm64')
 
     const { stdout, stderr } = await execAsync(command, {
-      timeout: 600000, // 10分钟超时
-      maxBuffer: 10 * 1024 * 1024, // 10MB buffer
+      timeout: 3600000, // 60分钟超时（支持长音频）
+      maxBuffer: 50 * 1024 * 1024, // 50MB buffer（支持长输出）
       env: {
         ...process.env,
         PATH: `${ffmpegDir}:${process.env.PATH}` // 将 ffmpeg 目录添加到 PATH
